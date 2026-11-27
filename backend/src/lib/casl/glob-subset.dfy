@@ -220,10 +220,10 @@ method segmentMatch(parent: seq<Segment>, subset: seq<Segment>, pi: int, si: int
           var i_t2 := segmentMatch(parent, subset, (pi + 1), (si + 1));
           return i_t2;
       }
-    case literal(i_pSeg_value) =>
+    case literal(_) =>
       match sSeg {
-        case literal(i_sSeg_value) =>
-          if (i_sSeg_value != i_pSeg_value) {
+        case literal(_) =>
+          if (sSeg.value != pSeg.value) {
             return false;
           }
           var i_t3 := segmentMatch(parent, subset, (pi + 1), (si + 1));
